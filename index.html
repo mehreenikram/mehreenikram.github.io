@@ -73,6 +73,16 @@ button{font:inherit;font-weight:700;height:48px;padding:0 22px;border:0;border-r
 .jobs li{display:grid;grid-template-columns:190px minmax(0,1fr) minmax(0,1.5fr);gap:8px 36px;padding:28px 0;border-bottom:1px solid var(--line)}
 .when{color:var(--soft);font-variant-numeric:tabular-nums}
 .jobs h3+p{color:var(--soft)}
+.full li{grid-template-columns:minmax(0,1fr) minmax(0,2.3fr);padding:44px 0}
+.full h3{font-size:27px;margin:6px 0 4px}.full .who p{color:var(--soft)}
+h4{margin:0 0 5px;font-size:17px;line-height:1.3}
+.lead{font-size:21px;line-height:1.4;font-weight:500;margin-bottom:26px;max-width:46ch}
+.projs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 40px}
+.projs>:only-child{grid-column:1/-1}
+.stack{display:grid;gap:18px;margin-top:28px}.stack h4{font-size:15px;margin-bottom:8px}
+.tags{display:flex;flex-wrap:wrap;gap:7px}.full .tags li,.tags li{display:block;padding:4px 12px;border:1.5px solid var(--line);border-radius:15px;font-size:14.5px;line-height:1.45}
+.tags.lead2 li{background:var(--blush);border-color:var(--blush);color:var(--onblush)}
+.lab .tags li{border-color:currentColor}.lab .tags.lead2 li{background:var(--onblush);border-color:var(--onblush);color:var(--blush)}
 .lab{background:var(--blush);color:var(--onblush)}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 72px;margin-top:40px}
 .two h3{font-size:25px;margin-bottom:12px}
@@ -89,9 +99,9 @@ button{font:inherit;font-weight:700;height:48px;padding:0 22px;border:0;border-r
 footer{background:var(--wine);color:#fde5dd}
 footer a{color:inherit}footer .mail{display:inline-block;font-size:clamp(22px,4.2vw,52px);font-weight:700;letter-spacing:-.03em;margin:22px 0 30px;text-decoration-thickness:3px}
 footer ul{display:flex;flex-wrap:wrap;gap:8px 30px}footer li a{display:inline-flex;min-height:44px;align-items:center}
-@media(max-width:860px){.jobs li{grid-template-columns:1fr}.skills{grid-template-columns:repeat(2,minmax(0,1fr))}.demo .top{grid-template-columns:1fr}}
+@media(max-width:860px){.jobs li{grid-template-columns:minmax(0,1fr)}.full li{gap:20px}.skills{grid-template-columns:repeat(2,minmax(0,1fr))}.demo .top{grid-template-columns:1fr}}
 @media(max-width:640px){body{font-size:16px}header nav{gap:8px;font-size:clamp(12.5px,3.7vw,15px)}header .me{display:none}header nav{width:100%;justify-content:space-between}
-.hero .in,.two,.skills{grid-template-columns:minmax(0,1fr)}.hero .say{padding-bottom:0}.hero img{width:72%;margin:auto}.field{min-height:480px;gap:10px}.rec{font-size:15px;padding:7px 14px}}
+.hero .in,.two,.skills,.projs{grid-template-columns:minmax(0,1fr)}.hero .say{padding-bottom:0}.hero img{width:72%;margin:auto}.field{min-height:480px;gap:10px}.rec{font-size:15px;padding:7px 14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{header,.demo,.go{display:none}}
 </style>
@@ -111,50 +121,53 @@ footer ul{display:flex;flex-wrap:wrap;gap:8px 30px}footer li a{display:inline-fl
 </div></section>
 
 <section class="band demo" id="demo"><div class="in">
-<div class="top"><h2>Which of these records are the same person?</h2>
-<p>At Creos Luxembourg I used fuzzy matching and Jaro-Winkler scoring to deduplicate energy datasets that had no unique IDs. This small version runs in your browser. Move the slider, or add a misspelt name.</p></div>
+<div class="top"><h2>Try it: can the computer spot the same person twice?</h2>
+<p>At Creos Luxembourg I used fuzzy matching and Jaro-Winkler scoring to deduplicate energy datasets that had no unique IDs. Here is a small example with <b>made-up names</b>: the same person is often typed in different ways, and the algorithm groups them. Move the slider, or add a misspelt name.</p></div>
 <div class="tools">
 <div><label for="cut">Similarity needed to merge: <output id="cutv" for="cut">0.90</output></label><input id="cut" type="range" min="0.5" max="1" step="0.01" value="0.9"></div>
 <div><label for="name">Add a record</label><form id="add"><input id="name" type="text" maxlength="40" autocomplete="off" placeholder="Sofi Weber"><button>Add</button></form></div>
 </div>
 <p class="sum" id="sum" aria-live="polite"></p>
 <div class="field" id="field"></div>
-<small>All names are invented, and nothing you type leaves this page.</small>
+<small>These are not real people. Nothing you type leaves this page.</small>
 </div></section>
 
-<section class="band" id="work"><div class="in"><h2>Where I have worked</h2>
-<ul class="jobs">
-<li><p class="when">May 2023 – Jul 2026</p><div><h3>Global Standards 1</h3><p>Senior Data Architect &amp; Team Lead</p></div><p>Architected the pipelines that moved legacy infrastructure to a Microsoft Fabric Lakehouse with PySpark and Databricks. Managed a team of data engineers and directed cloud governance, automated validation and DevOps behind the executive KPI dashboards.</p></li>
-<li><p class="when">2022 – 2023</p><div><h3>Creos Luxembourg</h3><p>Data Scientist, energy sector</p></div><p>Deployed machine learning in Python to deduplicate national energy datasets without unique IDs, then automated the pipelines that keep the unified master profiles in sync.</p></li>
-<li><p class="when">2022</p><div><h3>European Investment Bank</h3><p>Data Officer</p></div><p>Consolidated financial and lending datasets across Serapis and Business Warehouse, with master data management, auditing and reconciliation for regulatory compliance.</p></li>
-<li><p class="when">Jul 2020 – May 2022</p><div><h3>Ferrero</h3><p>Senior Data Scientist, HRIS</p></div><p>Built NLP pipelines that draw sentiment insights from global performance reviews, and modelled evaluation bias and rating variances across the workforce.</p></li>
-<li><p class="when">Apr 2017 – Jul 2020</p><div><h3>Amazon</h3><p>Data Scientist, Transportation Finance</p></div><p>Forecast outbound shipping costs from two weeks to five years ahead. Mined terabytes of shipping logs and carrier rates to automate variance analysis across the European supply chain.</p></li>
-<li><p class="when">Aug 2012 – Aug 2014</p><div><h3>TRG-Tech</h3><p>Analyst Software Engineer, Lahore</p></div><p>Managed database structures and created web-based products for client marketing campaigns.</p></li>
+<section class="band" id="work"><div class="in"><h2>Where I have worked, and what I built</h2>
+<ul class="jobs full">
+<li id="gs1"><div class="who"><p class="when">May 2023 – Jul 2026</p><h3>Global Standards 1</h3><p>Senior Data Architect &amp; Team Lead</p></div><div class="what"><p class="lead">I owned the data platform end to end: the target architecture, the migration to the cloud and the team that built it.</p><div class="projs"><div><h4>Target architecture and roadmap</h4><p>Defined the target data architecture and a multi-phase cloud roadmap, from operational source systems through integration and warehousing to reporting. Led the requirement sessions with stakeholders and managed dependencies between projects.</p></div><div><h4>Lakehouse migration</h4><p>Architected and delivered the move from legacy on-premise systems to Microsoft Fabric and an Azure data lakehouse. Brought APIs, relational databases and external feeds together into conformed dimensional models.</p></div><div><h4>Metadata-driven pipelines on Databricks</h4><p>Configured workspaces, clusters and Unity Catalog governance. Built reusable ingestion and transformation frameworks in Python and PySpark, so every pipeline follows the same pattern through the Bronze, Silver and Gold layers.</p></div><div><h4>Team, quality and dashboards</h4><p>Led a cross-functional team of data engineers. Set up automated data quality checks, cataloguing standards and CI/CD in Azure DevOps, and worked with BI developers on the Power BI dashboards used by executives.</p></div></div><div class="stack"><div><h4>Tools and tech</h4><ul class="tags"><li>Databricks</li><li>Unity Catalog</li><li>Microsoft Fabric</li><li>Azure Data Lakehouse</li><li>Python</li><li>PySpark</li><li>SQL</li><li>REST APIs</li><li>Azure DevOps</li><li>CI/CD</li><li>Power BI</li></ul></div><div><h4>Leadership and management</h4><ul class="tags lead2"><li>Team leadership</li><li>Roadmap planning</li><li>Requirements workshops</li><li>Stakeholder management</li><li>Dependency and milestone tracking</li><li>Data governance</li><li>Executive KPI reporting</li></ul></div></div></div></li>
+<li id="creos"><div class="who"><p class="when">Nov 2022 – Apr 2023</p><h3>Creos Luxembourg</h3><p>Data Scientist, energy sector</p></div><div class="what"><p class="lead">I led a national data unification project: many sources, conflicting entries and no shared ID to join them on.</p><div class="projs"><div><h4>Entity resolution with machine learning</h4><p>Designed and deployed the matching algorithms in Python. Fuzzy matching, Jaro-Winkler distances and probabilistic scoring decide which records belong together. The <a href="#demo">demo above</a> shows the idea.</p></div><div><h4>One clean profile, kept in sync</h4><p>Built automated pipelines that clean the data, resolve conflicting entries and continuously merge the sources into unified master profiles in the central database.</p></div></div><div class="stack"><div><h4>Tools and tech</h4><ul class="tags"><li>Python</li><li>RecordLinkage</li><li>Dedupe</li><li>Pandas</li><li>NumPy</li><li>Jaro-Winkler</li><li>Probabilistic scoring</li><li>SQL</li></ul></div><div><h4>Leadership and management</h4><ul class="tags lead2"><li>Project lead</li><li>National-level initiative</li></ul></div></div></div></li>
+<li id="eib"><div class="who"><p class="when">May 2022 – Nov 2022</p><h3>European Investment Bank</h3><p>Data Officer</p></div><div class="what"><p class="lead">I kept data consistent across the bank's core platforms.</p><div class="projs"><div><h4>Cross-platform synchronisation</h4><p>Managed projects to consolidate operational, project finance and lending data across core banking platforms, including Serapis and Business Warehouse.</p></div><div><h4>Governance and compliance</h4><p>Enforced master data management, data lineage auditing and automated reconciliation between legacy and analytical systems, in support of international banking compliance.</p></div></div><div class="stack"><div><h4>Tools and tech</h4><ul class="tags"><li>SQL</li><li>Serapis</li><li>Business Warehouse</li><li>Master data management</li><li>Data lineage</li><li>Automated reconciliation</li></ul></div><div><h4>Leadership and management</h4><ul class="tags lead2"><li>Project management</li><li>Data governance</li><li>Audit and compliance</li></ul></div></div></div></li>
+<li id="ferrero"><div class="who"><p class="when">Jul 2020 – May 2022</p><h3>Ferrero</h3><p>Senior Data Scientist, HRIS</p></div><div class="what"><p class="lead">I led data science for human resources, from raw HR systems to insights for executives.</p><div class="projs"><div><h4>What performance reviews really say</h4><p>Built and deployed NLP pipelines that extract text features and sentiment from global year-end reviews, then test whether the written feedback agrees with the numeric rating.</p></div><div><h4>Finding bias in ratings</h4><p>Built predictive workflows in Python, R and SQL to identify rating variances and evaluation bias across international workforce data.</p></div><div><h4>Workforce data marts</h4><p>Extracted and modelled employee, organisation and performance data from SAP HCM and SuccessFactors into central data marts for executive HR reporting.</p></div></div><div class="stack"><div><h4>Tools and tech</h4><ul class="tags"><li>Python</li><li>NLTK</li><li>spaCy</li><li>scikit-learn</li><li>R</li><li>SQL</li><li>SAP HCM</li><li>SAP SuccessFactors</li></ul></div><div><h4>Leadership and management</h4><ul class="tags lead2"><li>Project leadership</li><li>End-to-end timelines</li><li>Executive presentations</li></ul></div></div></div></li>
+<li id="amazon"><div class="who"><p class="when">Apr 2017 – Jul 2020</p><h3>Amazon</h3><p>Data Scientist, Transportation Finance</p></div><div class="what"><p class="lead">I forecast what it would cost to ship Amazon Europe's outbound parcels.</p><div class="projs"><div><h4>Cost forecasting</h4><p>Built statistical and time series models that predict outbound transportation costs two weeks, three years and five years ahead.</p></div><div><h4>Shipping data at terabyte scale</h4><p>Automated Python and SQL pipelines that reconcile carrier contract rates, freight billing and cost allocation from SAP with terabytes of shipping logs.</p></div><div><h4>Variance analysis for finance leaders</h4><p>Automated the variance models, which significantly reduced manual reconciliation. Regularly presented financial trajectories and budget optimisation to executive finance leaders.</p></div></div><div class="stack"><div><h4>Tools and tech</h4><ul class="tags"><li>Python</li><li>SQL</li><li>Time series models</li><li>SAP ERP</li><li>SAP BW</li><li>Terabyte-scale logs</li></ul></div><div><h4>Leadership and management</h4><ul class="tags lead2"><li>Project management</li><li>Budget optimisation</li><li>Reporting to finance leaders</li></ul></div></div></div></li>
+<li id="trg"><div class="who"><p class="when">Aug 2012 – Aug 2014</p><h3>TRG-Tech</h3><p>Analyst Software Engineer, Lahore</p></div><div class="what"><div class="projs"><div><h4>Marketing applications</h4><p>Managed relational databases and developed web-based applications for inbound client marketing campaigns.</p></div></div><div class="stack"><div><h4>Tools and tech</h4><ul class="tags"><li>Relational databases</li><li>SQL</li><li>Web applications</li></ul></div></div></div></li>
 </ul></div></section>
 
 <section class="band rule" id="research"><div class="in"><h2>Research projects</h2>
 <ul class="jobs">
-<li><p class="when">Oct – Dec 2016</p><div><h3>École Polytechnique / Inria</h3><p>Semantic Web research intern, Paris</p></div><p>Built query processing routines for RDF and Semantic Web structures.</p></li>
-<li><p class="when">Feb – Aug 2016</p><div><h3>Xerox Research Centre Europe</h3><p>Data Science Intern, Grenoble</p></div><p>Developed an RDF query tool for Semantic Web automated reasoning engines.</p></li>
-<li><p class="when">Jul – Sep 2015</p><div><h3>LINA, Laboratoire d'Informatique de Nantes Atlantique</h3><p>Data Science Intern, Nantes</p></div><p>Mined user logs from OpenClassrooms to model online learning behaviours.</p></li>
+<li><p class="when">Oct – Dec 2016</p><div><h3>École Polytechnique / Inria</h3><p>Semantic Web research intern, Paris</p></div><p>Developed transactional query processing and optimisation routines for RDF and Semantic Web data structures.</p></li>
+<li><p class="when">Feb – Aug 2016</p><div><h3>Xerox Research Centre Europe</h3><p>Data Science Intern, Grenoble</p></div><p>Developed an RDF querying tool for an advanced Semantic Web automated reasoning engine.</p></li>
+<li><p class="when">Jul – Sep 2015</p><div><h3>LINA, Laboratoire d'Informatique de Nantes Atlantique</h3><p>Data Science Intern, Nantes</p></div><p>Mined user interaction logs from OpenClassrooms to model how people learn online. The <a href="https://github.com/mehreenikram/open-classroom">code and report</a> are on GitHub.</p></li>
 </ul></div></section>
 
 <section class="band lab" id="lab"><div class="in"><h2>What I am building with AI agents</h2>
 <div class="two">
-<article><h3>AI Voice Studio</h3><p>An end-to-end content pipeline built with Claude Code, Python and Streamlit. Its agents are grounded in curated writing and in negative examples, so the drafts sound like the executive they are written for. Airtable and Make.com handle publishing.</p>
-<ul class="flow"><li>Writing samples</li><li>Style agents</li><li>Airtable</li><li>LinkedIn, Instagram</li></ul></article>
+<article><h3>AI Voice Studio</h3><p>An end-to-end content pipeline built with Claude Code, Python and Streamlit. Its agents are grounded in curated writing and in negative examples, so the drafts sound like the executive they are written for. Airtable and Make.com webhooks orchestrate publishing to several channels.</p>
+<ul class="flow"><li>Writing samples</li><li>Style agents</li><li>Airtable</li><li>LinkedIn, Instagram</li></ul><div class="stack"><div><h4>Tools and tech</h4><ul class="tags"><li>Claude Code</li><li>Python</li><li>Streamlit</li><li>Airtable</li><li>Make.com</li><li>Webhooks</li><li>Prompt engineering</li></ul></div><div><h4>Leadership and management</h4><ul class="tags lead2"><li>Solution architecture</li><li>Workflow design</li></ul></div></div></article>
 <article><h3>Human-in-the-loop application agent</h3><p>A local agentic workflow that finds jobs, matches them to a profile by meaning, tailors the CV and completes the application in the browser. Structured approval gates keep a person in control of quality and compliance.</p>
-<ul class="flow"><li>Discover</li><li>Match</li><li>Tailor</li><li class="you">Human approval</li><li>Submit</li></ul></article>
+<ul class="flow"><li>Discover</li><li>Match</li><li>Tailor</li><li class="you">Human approval</li><li>Submit</li></ul><div class="stack"><div><h4>Tools and tech</h4><ul class="tags"><li>Claude Code</li><li>Python</li><li>LLM agents</li><li>Semantic matching</li><li>Browser automation</li></ul></div><div><h4>Leadership and management</h4><ul class="tags lead2"><li>Approval gates</li><li>Quality control</li><li>Compliance</li></ul></div></div></article>
 </div></div></section>
 
 <section class="band" id="skills"><div class="in"><h2>What I work with</h2>
 <dl class="skills">
-<div><dt>Data platforms</dt><dd>Databricks, Microsoft Fabric, Azure Data Factory, ADLS, Snowflake, PySpark, ETL/ELT, metadata-driven frameworks</dd></div>
-<div><dt>Generative and agentic AI</dt><dd>LLMs, RAG, AI agents, Claude Code, prompt engineering, human-in-the-loop orchestration</dd></div>
-<div><dt>Machine learning</dt><dd>NLP, record linkage, time series forecasting, anomaly detection, neural networks, scikit-learn</dd></div>
-<div><dt>Cloud and DevOps</dt><dd>Azure DevOps, AWS, CI/CD, MLOps, Docker, Kubernetes, Terraform</dd></div>
-<div><dt>Code and databases</dt><dd>Python, SQL, R, Java, C#, C++, PostgreSQL, SQL Server, Oracle, MongoDB</dd></div>
-<div><dt>Analytics and governance</dt><dd>Power BI, Tableau, financial forecasting, master data management, GDPR, EU AI Act</dd></div>
+<div><dt>Leadership and delivery</dt><dd>Leading data engineering teams, roadmaps, requirements workshops, stakeholder management, project management, executive reporting, Agile/Scrum, Jira</dd></div>
+<div><dt>Data platforms</dt><dd>Databricks, Unity Catalog, Microsoft Fabric, Azure Data Factory, ADLS, Snowflake, PySpark, ETL/ELT, medallion architecture, metadata-driven frameworks</dd></div>
+<div><dt>Generative and agentic AI</dt><dd>LLMs, RAG, AI agents, Claude Code, prompt engineering, Make.com, Airtable, Streamlit, human-in-the-loop orchestration</dd></div>
+<div><dt>Machine learning</dt><dd>scikit-learn, NLP with NLTK and spaCy, record linkage, time series forecasting, anomaly detection, neural networks, reinforcement learning</dd></div>
+<div><dt>Cloud and DevOps</dt><dd>Azure DevOps, AWS, CI/CD, MLOps, Docker, Kubernetes, Terraform, Git</dd></div>
+<div><dt>Programming</dt><dd>Python, SQL, PySpark, R, Java, C#, C++, JavaScript, MATLAB, Perl</dd></div>
+<div><dt>Databases and enterprise systems</dt><dd>PostgreSQL, SQL Server, Oracle, MongoDB, Hadoop, SAP HCM, SuccessFactors, SAP BW</dd></div>
+<div><dt>Analytics and BI</dt><dd>Power BI, Tableau, SAS, Dataiku, Plotly, Matplotlib, Seaborn, financial forecasting, econometric modelling</dd></div>
+<div><dt>Governance and compliance</dt><dd>Data governance, master data management, data quality and cataloguing, data lineage, GDPR, EU AI Act</dd></div>
 </dl></div></section>
 
 <section class="band rule" id="education"><div class="in two" style="margin-top:0">
