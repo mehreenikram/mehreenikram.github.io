@@ -70,7 +70,7 @@ button{font:inherit;font-weight:700;height:48px;padding:0 22px;border:0;border-r
 .many .rec{background:transparent;border-color:transparent;color:#4a1024;padding:5px 12px}
 .many .rec:first-child{background:#ff5a36;color:#2a0a15;font-weight:700}
 .jobs{margin-top:44px;border-top:2px solid var(--ink)}
-.jobs li{display:grid;grid-template-columns:170px minmax(0,1fr) minmax(0,1.5fr);gap:8px 36px;padding:28px 0;border-bottom:1px solid var(--line)}
+.jobs li{display:grid;grid-template-columns:190px minmax(0,1fr) minmax(0,1.5fr);gap:8px 36px;padding:28px 0;border-bottom:1px solid var(--line)}
 .when{color:var(--soft);font-variant-numeric:tabular-nums}
 .jobs h3+p{color:var(--soft)}
 .lab{background:var(--blush);color:var(--onblush)}
@@ -90,7 +90,7 @@ footer{background:var(--wine);color:#fde5dd}
 footer a{color:inherit}footer .mail{display:inline-block;font-size:clamp(22px,4.2vw,52px);font-weight:700;letter-spacing:-.03em;margin:22px 0 30px;text-decoration-thickness:3px}
 footer ul{display:flex;flex-wrap:wrap;gap:8px 30px}footer li a{display:inline-flex;min-height:44px;align-items:center}
 @media(max-width:860px){.jobs li{grid-template-columns:1fr}.skills{grid-template-columns:repeat(2,minmax(0,1fr))}.demo .top{grid-template-columns:1fr}}
-@media(max-width:640px){body{font-size:16px}header nav{gap:16px;font-size:15px}header .me{display:none}header nav{width:100%;justify-content:space-between}
+@media(max-width:640px){body{font-size:16px}header nav{gap:8px;font-size:clamp(12.5px,3.7vw,15px)}header .me{display:none}header nav{width:100%;justify-content:space-between}
 .hero .in,.two,.skills{grid-template-columns:minmax(0,1fr)}.hero .say{padding-bottom:0}.hero img{width:72%;margin:auto}.field{min-height:480px;gap:10px}.rec{font-size:15px;padding:7px 14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{header,.demo,.go{display:none}}
@@ -99,7 +99,7 @@ footer ul{display:flex;flex-wrap:wrap;gap:8px 30px}footer li a{display:inline-fl
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="in"><a class="me" href="#top">Mehreen Ikram</a>
-<nav aria-label="Main"><a href="#work">Work</a><a href="#lab">AI lab</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a></nav></div></header>
+<nav aria-label="Main"><a href="#work">Work</a><a href="#research">Research</a><a href="#lab">AI lab</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a></nav></div></header>
 
 <main id="main">
 <section class="hero" id="top"><div class="in">
@@ -129,7 +129,14 @@ footer ul{display:flex;flex-wrap:wrap;gap:8px 30px}footer li a{display:inline-fl
 <li><p class="when">2022</p><div><h3>European Investment Bank</h3><p>Data Officer</p></div><p>Consolidated financial and lending datasets across Serapis and Business Warehouse, with master data management, auditing and reconciliation for regulatory compliance.</p></li>
 <li><p class="when">Jul 2020 – May 2022</p><div><h3>Ferrero</h3><p>Senior Data Scientist, HRIS</p></div><p>Built NLP pipelines that draw sentiment insights from global performance reviews, and modelled evaluation bias and rating variances across the workforce.</p></li>
 <li><p class="when">Apr 2017 – Jul 2020</p><div><h3>Amazon</h3><p>Data Scientist, Transportation Finance</p></div><p>Forecast outbound shipping costs from two weeks to five years ahead. Mined terabytes of shipping logs and carrier rates to automate variance analysis across the European supply chain.</p></li>
-<li><p class="when">2012 – 2016</p><div><h3>Earlier</h3><p>Software engineering and research</p></div><p>Analyst Software Engineer at TRG-Tech in Lahore, then research internships at Xerox Research Centre Europe, École Polytechnique / Inria and the LINA computer science lab in Nantes.</p></li>
+<li><p class="when">Aug 2012 – Aug 2014</p><div><h3>TRG-Tech</h3><p>Analyst Software Engineer, Lahore</p></div><p>Managed database structures and created web-based products for client marketing campaigns.</p></li>
+</ul></div></section>
+
+<section class="band rule" id="research"><div class="in"><h2>Research projects</h2>
+<ul class="jobs">
+<li><p class="when">Oct – Dec 2016</p><div><h3>École Polytechnique / Inria</h3><p>Semantic Web research intern, Paris</p></div><p>Built query processing routines for RDF and Semantic Web structures.</p></li>
+<li><p class="when">Feb – Aug 2016</p><div><h3>Xerox Research Centre Europe</h3><p>Data Science Intern, Grenoble</p></div><p>Developed an RDF query tool for Semantic Web automated reasoning engines.</p></li>
+<li><p class="when">Jul – Sep 2015</p><div><h3>LINA, Laboratoire d'Informatique de Nantes Atlantique</h3><p>Data Science Intern, Nantes</p></div><p>Mined user logs from OpenClassrooms to model online learning behaviours.</p></li>
 </ul></div></section>
 
 <section class="band lab" id="lab"><div class="in"><h2>What I am building with AI agents</h2>
